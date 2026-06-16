@@ -10,5 +10,5 @@ import java.util.UUID;
 public class Gift {
     private Integer id;
     private String title;
-    private UUID userId;
+    private UUID userDeviceId;
 }

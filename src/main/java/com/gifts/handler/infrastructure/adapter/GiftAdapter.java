@@ -17,7 +17,7 @@ public class GiftAdapter {
         Gift giftToDomain = new Gift();
         giftToDomain.setId(currentGift.getId());
         giftToDomain.setTitle(currentGift.getTitle());
-        giftToDomain.setUserId(currentGift.getUser().getUserDeviceId());
+        giftToDomain.setUserDeviceId(currentGift.getUser().getUserDeviceId());
         return giftToDomain;
     }
 }

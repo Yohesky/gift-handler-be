@@ -37,7 +37,7 @@ public class GiftHandler {
     @PutMapping("/{id}")
     ResponseEntity<EntityResponse<Gift>> updateGift(@PathVariable Integer id, @RequestBody Gift gift) {
         try {
-            Gift updated = this.giftUseCases.updateGift(id, gift.getTitle(), gift.getUserId());
+            Gift updated = this.giftUseCases.updateGift(id, gift.getTitle(), gift.getUserDeviceId());
             return ResponseEntity.ok(EntityResponse.success(updated));
         } catch (RuntimeException e) {
             if (e.getMessage().contains("No puedes editar")) {

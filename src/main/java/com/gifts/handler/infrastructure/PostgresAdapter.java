@@ -41,8 +41,8 @@ public class PostgresAdapter implements GiftRepository, UserRepository {
     @Override
     public Gift saveGift(Gift gift) {
         GiftMapper giftMapper = new GiftMapper();
-        UserMapper userMapper = jpaUserRepository.findByUserDeviceId(gift.getUserId())
-                .orElseThrow(() -> new RuntimeException("User not found: " + gift.getUserId()));
+        UserMapper userMapper = jpaUserRepository.findByUserDeviceId(gift.getUserDeviceId())
+                .orElseThrow(() -> new RuntimeException("User not found: " + gift.getUserDeviceId()));
         giftMapper.setUser(userMapper);
         giftMapper.setTitle(gift.getTitle());
         GiftMapper saved = this.jpaGiftRepository.save(giftMapper);
